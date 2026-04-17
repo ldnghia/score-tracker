@@ -1,0 +1,7 @@
+[build]
+buildCommand = "cd ../client && npm install && npm run build && cp -r dist ../server/public"
+
+[deploy]
+startCommand = "bun run index.ts"
+healthcheckPath = "/api/players"
+restartPolicyType = "ON_FAILURE"

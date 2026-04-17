@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-base: #0F0F0F;
+  --color-bg-card: #1E1E1E;
+  --color-bg-surface: #2A2A2A;
+  --color-accent-orange: #FF6B35;
+  --color-accent-cyan: #00D9FF;
+  --color-danger: #FF3B3B;
+  --color-text-primary: #F5F5F5;
+  --color-text-muted: #888888;
+  --font-display: 'Space Mono', monospace;
+  --font-ui: 'Outfit', sans-serif;
+}
+
+html.light {
+  --color-bg-base: #FFFFFF;
+  --color-bg-card: #F5F5F5;
+  --color-bg-surface: #E5E5E5;
+  --color-accent-orange: #FF6B35;
+  --color-accent-cyan: #0066CC;
+  --color-danger: #DC2626;
+  --color-text-primary: #1A1A1A;
+  --color-text-muted: #666666;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: 'Outfit', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@keyframes score-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.15); opacity: 0.8; }
+}
+
+.animate-score-pulse {
+  animation: score-pulse 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
