@@ -29,6 +29,7 @@ export default function GamePage() {
   const addPlayer = useStore(s => s.addPlayer)
   const addPlayerToSession = useStore(s => s.addPlayerToSession)
   const scoreTableRef = useRef<HTMLDivElement>(null)
+  const tableScrollRef = useRef<HTMLDivElement>(null)
   const [exporting, setExporting] = useState(false)
   const [showAddPlayer, setShowAddPlayer] = useState(false)
   const [newPlayerName, setNewPlayerName] = useState('')
@@ -36,9 +37,9 @@ export default function GamePage() {
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(window.location.href).then(() => {
-      alert('Link copied to clipboard!')
+      alert('Đã copy link!')
     }).catch(() => {
-      alert('Failed to copy link. Please copy manually.')
+      alert('Copy thất bại. Hãy copy thủ công.')
     })
   }
 
@@ -62,14 +63,14 @@ export default function GamePage() {
       <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: colors.bg }}>
         <div className="text-center">
           <p className="mb-4" style={{ fontFamily: "'Outfit', sans-serif", color: colors.muted }}>
-            Session not found
+            Không tìm thấy ván chơi
           </p>
           <button
             onClick={() => navigate('/')}
             className="text-sm underline"
             style={{ fontFamily: "'Outfit', sans-serif", color: colors.accentOrange }}
           >
-            Back to home
+            Về trang chủ
           </button>
         </div>
       </div>
@@ -85,7 +86,10 @@ export default function GamePage() {
         className="px-4 py-2 flex items-center gap-2 flex-wrap"
         style={{ backgroundColor: colors.card, borderBottom: `1px solid ${colors.surface}` }}
       >
-        <AddRoundButton sessionId={sessionId!} />
+        <AddRoundButton
+          sessionId={sessionId!}
+          onAfterAdd={() => tableScrollRef.current?.scrollTo({ left: 0, behavior: 'smooth' })}
+        />
         <button
           onClick={() => setShowAddPlayer(true)}
           className="px-3 py-1.5 text-sm rounded-lg transition-colors"
@@ -99,7 +103,7 @@ export default function GamePage() {
           onMouseOver={e => e.currentTarget.style.color = colors.text}
           onMouseOut={e => e.currentTarget.style.color = colors.muted}
         >
-          + Player
+          + Người chơi
         </button>
         <div className="flex-1" />
         <button
@@ -116,7 +120,7 @@ export default function GamePage() {
           onMouseOver={e => e.currentTarget.style.color = colors.text}
           onMouseOut={e => e.currentTarget.style.color = colors.muted}
         >
-          ↩ Undo
+          ↩ Hoàn tác
         </button>
         <button
           onClick={() => exportSessionCsv(session)}
@@ -162,13 +166,13 @@ export default function GamePage() {
           onMouseOver={e => e.currentTarget.style.color = colors.text}
           onMouseOut={e => e.currentTarget.style.color = colors.muted}
         >
-          📷 {exporting ? '...' : 'Screenshot'}
+          📷 {exporting ? '...' : 'Chụp màn hình'}
         </button>
       </div>
 
       <main className="flex-1 overflow-hidden">
         <div ref={scoreTableRef}>
-          <ScoreTable session={session} />
+          <ScoreTable session={session} scrollRef={tableScrollRef} />
         </div>
       </main>
 
@@ -184,7 +188,7 @@ export default function GamePage() {
             onClick={e => e.stopPropagation()}
           >
             <h3 className="text-sm font-semibold uppercase tracking-wider" style={{ fontFamily: "'Outfit', sans-serif", color: colors.muted }}>
-              Add Player to Game
+              Thêm người chơi vào ván
             </h3>
 
             <input
@@ -192,7 +196,7 @@ export default function GamePage() {
               value={newPlayerName}
               onChange={e => setNewPlayerName(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && handleAddNewPlayer()}
-              placeholder="Player name..."
+              placeholder="Tên người chơi..."
               className="w-full text-sm rounded px-3 py-2 outline-none"
               style={{ fontFamily: "'Outfit', sans-serif", backgroundColor: colors.surface, color: colors.text }}
             />
@@ -218,7 +222,7 @@ export default function GamePage() {
               className="w-full py-2 text-sm font-semibold rounded-lg disabled:opacity-30 transition-colors"
               style={{ fontFamily: "'Outfit', sans-serif", backgroundColor: colors.accentOrange, color: '#fff' }}
             >
-              Add to Game
+              Thêm vào ván
             </button>
 
             <button
@@ -226,7 +230,7 @@ export default function GamePage() {
               className="w-full py-1.5 text-sm rounded-lg"
               style={{ fontFamily: "'Outfit', sans-serif", color: colors.muted, border: `1px solid ${colors.surface}` }}
             >
-              Cancel
+              Hủy
             </button>
           </div>
         </div>

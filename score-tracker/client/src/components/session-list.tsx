@@ -57,7 +57,7 @@ export default function SessionList() {
           className="text-xs uppercase tracking-wider font-semibold"
           style={{ fontFamily: "'Outfit', sans-serif", color: colors.muted }}
         >
-          Sessions
+          Ván chơi
         </h2>
         {!creating && (
           <button
@@ -67,7 +67,7 @@ export default function SessionList() {
             onMouseEnter={e => e.currentTarget.style.backgroundColor = '#e55a25'}
             onMouseLeave={e => e.currentTarget.style.backgroundColor = colors.accentOrange}
           >
-            + New Game
+            + Ván mới
           </button>
         )}
       </div>
@@ -79,7 +79,7 @@ export default function SessionList() {
             value={sessionName}
             onChange={e => setSessionName(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && handleCreate()}
-            placeholder="Game name..."
+            placeholder="Tên ván..."
             className="w-full text-sm rounded px-3 py-2 outline-none"
             style={{
               fontFamily: "'Outfit', sans-serif",
@@ -90,11 +90,11 @@ export default function SessionList() {
 
           <div>
             <p className="text-xs mb-1.5" style={{ fontFamily: "'Outfit', sans-serif", color: colors.muted }}>
-              Select players:
+              Chọn người chơi:
             </p>
             {players.length === 0 ? (
               <p className="text-xs italic" style={{ color: colors.muted }}>
-                Add players in Players section below
+                Thêm người chơi ở mục bên dưới
               </p>
             ) : (
               <div className="space-y-1">
@@ -129,7 +129,7 @@ export default function SessionList() {
               onMouseEnter={e => e.currentTarget.style.borderColor = colors.muted}
               onMouseLeave={e => e.currentTarget.style.borderColor = colors.surface}
             >
-              Cancel
+              Hủy
             </button>
             <button
               onClick={handleCreate}
@@ -143,7 +143,7 @@ export default function SessionList() {
               onMouseEnter={e => e.currentTarget.style.backgroundColor = '#e55a25'}
               onMouseLeave={e => e.currentTarget.style.backgroundColor = colors.accentOrange}
             >
-              {submitting ? 'Creating...' : 'Create'}
+              {submitting ? 'Đang tạo...' : 'Tạo'}
             </button>
           </div>
         </div>
@@ -151,7 +151,7 @@ export default function SessionList() {
 
       {sorted.length === 0 && !creating && (
         <p className="text-sm text-center py-8" style={{ fontFamily: "'Outfit', sans-serif", color: colors.muted }}>
-          No games yet — create one!
+          Chưa có ván nào — tạo mới đi!
         </p>
       )}
 
@@ -173,7 +173,7 @@ export default function SessionList() {
                 {s.name}
               </p>
               <p className="text-xs mt-0.5" style={{ fontFamily: "'Outfit', sans-serif", color: colors.muted }}>
-                {s.players.length} players · {s.rounds.length} rounds · {new Date(s.createdAt).toLocaleDateString()}
+                {s.players.length} người · {s.rounds.length} hiệp · {new Date(s.createdAt).toLocaleDateString('vi-VN')}
               </p>
               <div className="flex gap-1 mt-1">
                 {s.players.map(p => (

@@ -6,6 +6,14 @@ const colors = {
   surface: 'var(--color-bg-surface)',
   accentCyan: 'var(--color-accent-cyan)',
   text: 'var(--color-text-primary)',
+  muted: 'var(--color-text-muted)',
+  danger: 'var(--color-danger)',
+}
+
+const getScoreColor = (score: number) => {
+  if (score > 0) return colors.accentCyan
+  if (score < 0) return colors.danger
+  return colors.muted
 }
 
 interface Props {
@@ -26,27 +34,30 @@ const ScoreCell = memo(({ sessionId, roundId, playerId }: Props) => {
   }
 
   if (editing) {
+    const commitVal = () => commit(val === '' || val === '-' ? score : (parseInt(val, 10) || score))
+    const toggleSign = () => setVal(v => v.startsWith('-') ? v.slice(1) : '-' + v)
+
     return (
       <td className="p-0 min-w-[90px]">
-        <div className="flex items-center justify-center gap-0.5 px-1 py-1">
-          <button
-            onClick={() => commit(score - 1)}
-            className="w-8 h-8 flex items-center justify-center text-xl font-bold rounded"
-            style={{ color: colors.accentCyan }}
-            onMouseEnter={e => e.currentTarget.style.backgroundColor = colors.surface}
-            onMouseLeave={e => e.currentTarget.style.backgroundColor = 'transparent'}
+        <div className="flex items-center justify-center gap-1 px-2 py-1">
+          {/* <button
+            onClick={toggleSign}
+            className="w-7 h-8 flex items-center justify-center text-xs font-bold rounded flex-shrink-0"
+            style={{ color: colors.muted, backgroundColor: colors.surface }}
           >
-            −
-          </button>
+          </button> */}
           <input
             autoFocus
-            type="number"
+            type="text"
             inputMode="numeric"
             value={val}
-            onChange={e => setVal(e.target.value)}
-            onBlur={() => commit(isNaN(Number(val)) ? score : Number(val))}
+            onChange={e => {
+              const v = e.target.value
+              if (v === '' || v === '-' || /^-?\d*$/.test(v)) setVal(v)
+            }}
+            onBlur={commitVal}
             onKeyDown={e => {
-              if (e.key === 'Enter') commit(isNaN(Number(val)) ? score : Number(val))
+              if (e.key === 'Enter') commitVal()
               if (e.key === 'Escape') setEditing(false)
             }}
             className="w-14 text-center text-sm rounded py-1 outline-none border"
@@ -57,15 +68,6 @@ const ScoreCell = memo(({ sessionId, roundId, playerId }: Props) => {
               borderColor: colors.accentCyan,
             }}
           />
-          <button
-            onClick={() => commit(score + 1)}
-            className="w-8 h-8 flex items-center justify-center text-xl font-bold rounded"
-            style={{ color: colors.accentCyan }}
-            onMouseEnter={e => e.currentTarget.style.backgroundColor = colors.surface}
-            onMouseLeave={e => e.currentTarget.style.backgroundColor = 'transparent'}
-          >
-            +
-          </button>
         </div>
       </td>
     )
@@ -80,8 +82,8 @@ const ScoreCell = memo(({ sessionId, roundId, playerId }: Props) => {
     >
       <span
         key={score}
-        className="text-sm inline-block animate-score-pulse"
-        style={{ fontFamily: "'Space Mono', monospace", color: colors.text }}
+        className="text-sm inline-block animate-score-pulse font-semibold"
+        style={{ fontFamily: "'Space Mono', monospace", color: getScoreColor(score) }}
       >
         {score}
       </span>

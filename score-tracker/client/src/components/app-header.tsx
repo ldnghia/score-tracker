@@ -19,7 +19,7 @@ export default function AppHeader({ title, onBack }: Props) {
           onMouseEnter={e => e.currentTarget.style.color = 'var(--color-text-primary)'}
           onMouseLeave={e => e.currentTarget.style.color = 'var(--color-text-muted)'}
         >
-          ← Back
+          ← Quay lại
         </button>
       )}
       <h1 className="flex-1 font-bold text-base truncate" style={{ fontFamily: "'Space Mono', monospace", color: 'var(--color-text-primary)' }}>
@@ -28,7 +28,7 @@ export default function AppHeader({ title, onBack }: Props) {
       <button
         onClick={toggleDarkMode}
         className="text-lg px-2 py-1"
-        title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+        title={darkMode ? 'Chuyển sang sáng' : 'Chuyển sang tối'}
       >
         {darkMode ? '☀️' : '🌙'}
       </button>

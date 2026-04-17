@@ -26,14 +26,14 @@ export default function HomePage() {
           }}
         >
           <p className="text-sm" style={{ fontFamily: "'Outfit', sans-serif", color: colors.danger }}>
-            {error} — make sure the server is running on port 3000
+            {error} — hãy đảm bảo server đang chạy ở port 3000
           </p>
         </div>
       )}
       {loading ? (
         <div className="flex items-center justify-center py-20">
           <p className="text-sm" style={{ fontFamily: "'Outfit', sans-serif", color: colors.muted }}>
-            Loading...
+            Đang tải...
           </p>
         </div>
       ) : (

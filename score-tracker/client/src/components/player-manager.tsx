@@ -42,13 +42,13 @@ export default function PlayerManager() {
         className="text-xs uppercase tracking-wider mb-3 font-semibold"
         style={{ fontFamily: "'Outfit', sans-serif", color: colors.muted }}
       >
-        Players
+        Người Chơi
       </h2>
 
       <ul className="space-y-2 mb-3">
         {players.length === 0 && (
           <li className="text-sm italic" style={{ color: colors.muted }}>
-            No players yet — add one below
+            Chưa có người chơi — thêm bên dưới
           </li>
         )}
         {players.map(p => (
@@ -89,7 +89,7 @@ export default function PlayerManager() {
               onMouseEnter={e => e.currentTarget.style.color = colors.text}
               onMouseLeave={e => e.currentTarget.style.color = colors.muted}
             >
-              Edit
+              Sửa
             </button>
             <button
               onClick={() => deletePlayer(p.id)}
@@ -107,7 +107,7 @@ export default function PlayerManager() {
           value={name}
           onChange={e => setName(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && handleAdd()}
-          placeholder="Player name..."
+          placeholder="Tên người chơi..."
           className="w-full text-sm rounded px-3 py-2 outline-none"
           style={{
             fontFamily: "'Outfit', sans-serif",
@@ -143,7 +143,7 @@ export default function PlayerManager() {
             onMouseEnter={e => e.currentTarget.style.backgroundColor = '#e55a25'}
             onMouseLeave={e => e.currentTarget.style.backgroundColor = colors.accentOrange}
           >
-            Add
+            Thêm
           </button>
         </div>
       </div>
