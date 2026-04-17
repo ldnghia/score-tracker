@@ -35,7 +35,7 @@ const ScoreCell = memo(({ sessionId, roundId, playerId }: Props) => {
 
   if (editing) {
     const commitVal = () => commit(val === '' || val === '-' ? score : (parseInt(val, 10) || score))
-    const toggleSign = () => setVal(v => v.startsWith('-') ? v.slice(1) : '-' + v)
+    // const toggleSign = () => setVal(v => v.startsWith('-') ? v.slice(1) : '-' + v)
 
     return (
       <td className="p-0 min-w-[90px]">

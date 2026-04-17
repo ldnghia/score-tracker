@@ -73,11 +73,11 @@ export default function ScoreTable({ session, scrollRef }: Props) {
     return colors.bg
   }
 
-  const getTotalColor = (isLeader: boolean, isLoser: boolean) => {
-    if (isLeader) return colors.accentOrange
-    if (isLoser) return colors.danger
-    return colors.text
-  }
+  // const getTotalColor = (isLeader: boolean, isLoser: boolean) => {
+  //   if (isLeader) return colors.accentOrange
+  //   if (isLoser) return colors.danger
+  //   return colors.text
+  // }
 
   return (
     <div ref={scrollRef} className="overflow-x-auto w-full">
