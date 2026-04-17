@@ -49,7 +49,7 @@ const ScoreCell = memo(({ sessionId, roundId, playerId }: Props) => {
           <input
             autoFocus
             type="text"
-            inputMode="numeric"
+            inputMode="decimal"
             value={val}
             onChange={e => {
               const v = e.target.value
