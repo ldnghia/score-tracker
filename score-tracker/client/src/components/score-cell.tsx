@@ -49,7 +49,7 @@ const ScoreCell = memo(({ sessionId, roundId, playerId }: Props) => {
           <input
             autoFocus
             type="text"
-            inputMode="decimal"
+            inputMode="text"
             value={val}
             onChange={e => {
               const v = e.target.value
@@ -60,9 +60,10 @@ const ScoreCell = memo(({ sessionId, roundId, playerId }: Props) => {
               if (e.key === 'Enter') commitVal()
               if (e.key === 'Escape') setEditing(false)
             }}
-            className="w-14 text-center text-sm rounded py-1 outline-none border"
+            className="w-14 text-center rounded py-1 outline-none border"
             style={{
               fontFamily: "'Space Mono', monospace",
+              fontSize: '16px',
               backgroundColor: colors.surface,
               color: colors.text,
               borderColor: colors.accentCyan,

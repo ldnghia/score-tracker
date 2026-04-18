@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom'
 import AppHeader from '@/components/app-header'
 import ScoreTable from '@/components/score-table'
 import AddRoundButton from '@/components/add-round-button'
+import GameResultModal from '@/components/game-result-modal'
 import { useSession } from '@/hooks/use-session'
 import { useStore } from '@/store/use-store'
 import { exportSessionCsv, exportSessionPng } from '@/utils/export'
@@ -31,6 +32,7 @@ export default function GamePage() {
   const scoreTableRef = useRef<HTMLDivElement>(null)
   const tableScrollRef = useRef<HTMLDivElement>(null)
   const [exporting, setExporting] = useState(false)
+  const [showResult, setShowResult] = useState(false)
   const [showAddPlayer, setShowAddPlayer] = useState(false)
   const [newPlayerName, setNewPlayerName] = useState('')
   const [newPlayerColor, setNewPlayerColor] = useState(COLORS[0])
@@ -90,6 +92,17 @@ export default function GamePage() {
           sessionId={sessionId!}
           onAfterAdd={() => tableScrollRef.current?.scrollTo({ left: 0, behavior: 'smooth' })}
         />
+        <button
+          onClick={() => setShowResult(true)}
+          className="px-3 py-1.5 text-sm rounded-lg font-semibold transition-colors"
+          style={{
+            fontFamily: "'Outfit', sans-serif",
+            backgroundColor: colors.accentOrange,
+            color: '#fff',
+          }}
+        >
+          🏆 Kết thúc
+        </button>
         <button
           onClick={() => setShowAddPlayer(true)}
           className="px-3 py-1.5 text-sm rounded-lg transition-colors"
@@ -175,6 +188,10 @@ export default function GamePage() {
           <ScoreTable session={session} scrollRef={tableScrollRef} />
         </div>
       </main>
+
+      {showResult && (
+        <GameResultModal session={session} onClose={() => setShowResult(false)} />
+      )}
 
       {showAddPlayer && (
         <div
